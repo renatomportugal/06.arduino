@@ -1,3 +1,25 @@
+/*
+LCD
++-----------------------------+
+|16  K     o                  |
+|15  A     o                  |
+| 1  VSS   o---- GND          |
+| 2  VDD   o---- +5V          |
+| 3  V0    o---- 1K no GND    |
+| 4  RS    o---- Arduino 13   |
+| 5  RW    o---- GND          |
+| 6  E     o---- Arduino 12   |
+| 7  DB0   o                  |
+| 8  DB1   o                  |
+| 9  DB2   o                  |
+|10  DB3   o                  |
+|11  DB4   o---- Arduino 11   |
+|12  DB5   o---- Arduino 10   |
+|13  DB6   o---- Arduino 9    |
+|14  DB7   o---- Arduino 8    |
++-----------------------------+
+*/
+
 #include <LiquidCrystal.h>
 
 // BARGRAPH
