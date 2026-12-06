@@ -56,38 +56,56 @@ Procure o driver dentro da pasta do arduino. Terá de fazer o passo duas vezes (
 Até a versão 1.8.15 da IDE Arduino, ele aceita placas paralelas. A versão 2.0 e acima não aceitam.<br>
 
 ## Linux
-https://www.arduino.cc/en/Main/Software<br>
-https://hardwarelivreusp.org/tutoriais/2016/11/20/arduino-4linux/<br>
 
-### Placa não genuína
+```txt
+https://www.arduino.cc/en/Main/Software
+https://hardwarelivreusp.org/tutoriais/2016/11/20/arduino-4linux/
+```
+
+### Placa_não_genuína
+
+```txt
 Pra saber se é 32 ou 64 (x86_64) bits
-```
 uname -m
-```
-Baixe o arquivo manualmente e extraia numa pasta:<br>
 
-Descompactar, acessar e instalar:<br>
-```
-cd arduino-1.8.13/
-./install.sh
-```
-Dar permissão na porta serial:<br>
-```
+x86_64 é 64 bits, mas a própria página de download vai identificar seu sistema.
+
+Baixe o arquivo manualmente e extraia numa pasta:
+
+Descompactar, acessar e instalar:
+
+No meu caso foi extraído em:
+/home/tcnct/Downloads/arduino-1.8.19-linux64/arduino-1.8.19
+
+ls -l
+sudo ./install.sh
+
+Depois de abrir o programa e tentar gravar um código:
+can't open device "/dev/ttyACM0": Permission denied
+
+Dar permissão na porta serial:
 ls -l /dev/ttyACM*
+Retorno:
+crw-rw---- 1 root dialout 166, 0 dez  6 11:19 /dev/ttyACM0
+
 ls -l /dev/ttyUSB*
+Retorno:
+ls: não foi possível acessar '/dev/ttyUSB*': Arquivo ou diretório inexistente
+
+Dar acesso ao grupo para o usuário corrente:
+sudo usermod -a -G dialout $USER
+Faça o logout e o login para atualizar o acesso.
+
+Para verificar:
+groups $USER
+Retorno:
+tcnct : tcnct adm dialout cdrom sudo dip plugdev users lpadmin lxd
+
 ```
-Vai aparecer algo como:<br>
-```
-crw-rw----. 1 root dialout 188, 0 Ago 29 21:34 /dev/ttyUSB0
-```
-Dar acesso ao grupo:<br>
-```
-sudo usermod -a -G dialout <username>
-```
-Faça o logout e o login:<br>
 
 ## vcpkg
-```
+
+```txt
 git clone  https://github.com/Microsoft/vcpkg
 cd vcpkg
 ./bootstrap-vcpkg.sh
